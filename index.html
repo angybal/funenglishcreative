@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun English Learning Adventure for Kids!</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: #f7fee7;
+        }
+        .pastel-pink { background-color: #ffd1dc; }
+        .pastel-blue { background-color: #aed9e0; }
+        .pastel-purple { background-color: #e8d7f1; }
+        .pastel-mint { background-color: #d8f3dc; }
+        .pastel-yellow { background-color: #fefae0; }
+        .pastel-orange { background-color: #fae1dd; }
+        
+        .bounce-hover:hover {
+            transform: scale(1.04) translateY(-4px);
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-700 select-none">
+
+    <header class="bg-white shadow-sm p-4 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-4">
+            <h1 class="text-3xl font-bold text-indigo-500 cursor-pointer flex items-center gap-2 animate-pulse" onclick="showScreen('main-menu')">
+                ✨ FunEnglish Adventure ✨
+            </h1>
+            
+            <div class="flex items-center gap-4 bg-amber-50/60 p-2 rounded-2xl border-2 border-dashed border-amber-200">
+                <div class="flex items-center gap-1">
+                    <span class="text-2xl">⭐</span>
+                    <span id="star-count" class="font-bold text-lg text-amber-500">0</span>
+                </div>
+                <div class="flex items-center gap-1">
+                    <span class="text-2xl">🏆</span>
+                    <span id="badge-count" class="font-bold text-lg text-purple-600">0 Badges</span>
+                </div>
+                <div class="flex items-center gap-1 text-sm bg-white px-2 py-1 rounded-lg font-bold text-emerald-600">
+                    Level <span id="user-level">1</span>
+                </div>
+                <div class="w-24 bg-slate-200 h-3 rounded-full overflow-hidden hidden sm:block">
+                    <div id="progress-bar" class="bg-gradient-to-r from-emerald-400 to-green-500 h-full w-0 transition-all duration-300"></div>
+                </div>
+            </div>
+
+            <button onclick="toggleFullScreen()" class="bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl text-xs font-semibold transition">
+                📺 Fullscreen
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl w-full mx-auto p-4 md:p-6">
+        
+        <section id="main-menu" class="screen-view-block">
+            <h2 class="text-2xl md:text-3xl font-bold text-center text-slate-600 mb-6">What do you want to learn today, superstar? 🚀</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div onclick="openCategory('colors')" class="pastel-pink p-5 rounded-3xl shadow-xs border-4 border-white cursor-pointer bounce-hover flex flex-col items-center text-center">
+                    <span class="text-5xl mb-2">🎈</span>
+                    <h3 class="text-xl font-bold text-pink-700">Colors</h3>
+                    <p class="text-pink-600 text-sm font-medium">Explore Colors</p>
+                </div>
+                <div onclick="openCategory('fruits')" class="pastel-yellow p-5 rounded-3xl shadow-xs border-4 border-white cursor-pointer bounce-hover flex flex-col items-center text-center">
+                    <span class="text-5xl mb-2">🍍</span>
+                    <h3 class="text-xl font-bold text-amber-700">Fruits</h3>
+                    <p class="text-amber-600 text-sm font-medium">Yummy Fruits</p>
+                </div>
+                <div onclick="openCategory('animals')" class="pastel-blue p-5 rounded-3xl shadow-xs border-4 border-white cursor-pointer bounce-hover flex flex-col items-center text-center">
+                    <span class="text-5xl mb-2">🦖</span>
+                    <h3 class="text-xl font-bold text-blue-700">Animals</h3>
+                    <p class="text-blue-600 text-sm font-medium">Animal Friends</p>
+                </div>
+                <div onclick="openCategory('clothes')" class="pastel-orange p-5 rounded-3xl shadow-xs border-4 border-white cursor-pointer bounce-hover flex flex-col items-center text-center">
+                    <span class="text-5xl mb-2">👟</span>
+                    <h3 class="text-xl font-bold text-orange-700">Clothes</h3>
+                    <p class="text-orange-600 text-sm font-medium">What to Wear</p>
+                </div>
+                <div onclick="openCategory('numbers')" class="pastel-purple p-5 rounded-3xl shadow-xs border-4 border-white cursor-pointer bounce-hover flex flex-col items-center text-center">
+                    <span class="text-5xl mb-2">🎲</span>
+                    <h3 class="text-xl font-bold text-purple-700">Numbers</h3>
+                    <p class="text-purple-600 text-sm font-medium">Numbers 1-30</p>
+                </div>
+                <div onclick="openCategory('questions')" class="pastel-mint p-5 rounded-3xl shadow-xs border-4 border-white cursor-pointer bounce-hover flex flex-col items-center text-center">
+                    <span class="text-5xl mb-2">🔮</span>
+                    <h3 class="text-xl font-bold text-emerald-700">Questions</h3>
+                    <p class="text-emerald-600 text-sm font-medium">Basic Questions</p>
+                </div>
+                
+                <div onclick="startPenguinGame()" class="bg-gradient-to-r from-sky-400 to-blue-500 p-5 rounded-3xl shadow-md border-4 border-white cursor-pointer bounce-hover flex flex-col items-center text-center text-white sm:col-span-1 lg:col-span-1">
+                    <span class="text-5xl mb-2">🐧</span>
+                    <h3 class="text-xl font-bold">Dress Pingo!</h3>
+                    <p class="opacity-90 text-xs">Speak up to dress your penguin friend!</p>
+                </div>
+
+                <div onclick="startRaceGame()" class="bg-gradient-to-r from-amber-400 to-rose-500 p-5 rounded-3xl shadow-md border-4 border-white cursor-pointer bounce-hover flex flex-col items-center text-center text-white sm:col-span-1 lg:col-span-2">
+                    <span class="text-5xl mb-2">🏎️💨</span>
+                    <h3 class="text-xl font-bold">Pronunciation Speedway!</h3>
+                    <p class="opacity-90 text-xs">Speak cleanly and fast to accelerate and cross the finish line!</p>
+                </div>
+
+                <div onclick="showScreen('games-menu')" class="bg-gradient-to-r from-indigo-400 to-purple-400 p-6 rounded-3xl shadow-md border-4 border-white cursor-pointer bounce-hover flex flex-col items-center text-center col-span-1 sm:col-span-2 lg:col-span-3 text-white">
+                    <span class="text-6xl mb-2">🎮</span>
+                    <h3 class="text-2xl font-bold">INTERACTIVE MINI-GAMES!</h3>
+                    <p class="opacity-90 text-sm">Play Quiz, Match terms, and choose right assets!</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="category-view" class="screen-view-block hidden">
+            <button onclick="showScreen('main-menu')" class="mb-4 bg-white hover:bg-slate-100 font-bold py-2 px-5 rounded-2xl shadow-xs border border-slate-200 text-sm transition">
+                ⬅️ Back to Menu
+            </button>
+            <h2 id="category-title" class="text-3xl font-bold text-center capitalize mb-1 text-indigo-600">Category</h2>
+            <p class="text-center text-slate-500 text-sm mb-6">Listen carefully to the audio and practice your pronunciation using the microphone.</p>
+            
+            <div id="vocabulary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+        <section id="games-menu" class="screen-view-block hidden">
+            <button onclick="showScreen('main-menu')" class="mb-4 bg-white hover:bg-slate-100 font-bold py-2 px-5 rounded-2xl shadow-xs border border-slate-200 text-sm transition">
+                ⬅️ Back to Menu
+            </button>
+            <h2 class="text-3xl font-bold text-center text-indigo-600 mb-6">🎯 Choose Your Game Challenge!</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <div onclick="startGame('listen-choose')" class="bg-amber-100 border-4 border-white p-5 rounded-3xl cursor-pointer bounce-hover text-center shadow-xs">
+                    <span class="text-5xl">👂</span>
+                    <h3 class="text-xl font-bold text-amber-800 mt-2">Listen & Choose</h3>
+                    <p class="text-xs text-slate-600 mt-1">Listen to the spoken word and tap the correct matching card.</p>
+                </div>
+                <div onclick="startGame('match-word')" class="bg-sky-100 border-4 border-white p-5 rounded-3xl cursor-pointer bounce-hover text-center shadow-xs">
+                    <span class="text-5xl">🧩</span>
+                    <h3 class="text-xl font-bold text-sky-800 mt-2">Match the Word</h3>
+                    <p class="text-xs text-slate-600 mt-1">Look at the meaning or context and match it to its correct English word.</p>
+                </div>
+                <div onclick="startGame('quiz')" class="bg-emerald-100 border-4 border-white p-5 rounded-3xl cursor-pointer bounce-hover text-center shadow-xs">
+                    <span class="text-5xl">📝</span>
+                    <h3 class="text-xl font-bold text-emerald-800 mt-2">Super Quiz</h3>
+                    <p class="text-xs text-slate-600 mt-1">Fun multiple-choice questions to test your skills and earn extra stars.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="game-playground" class="screen-view-block hidden text-center max-w-xl mx-auto">
+            <button onclick="showScreen('games-menu')" class="mb-4 bg-white hover:bg-slate-100 font-bold py-1.5 px-4 rounded-xl shadow-xs border border-slate-200 text-xs transition">
+                🛑 Quit Game
+            </button>
+            <div class="bg-white p-6 rounded-3xl shadow-md border-4 border-indigo-100">
+                <div class="flex justify-between items-center mb-4 text-xs font-bold text-indigo-500 bg-indigo-50 px-3 py-1.5 rounded-xl">
+                    <span id="game-name-display">GAME</span>
+                    <span>Infinite Practice Mode</span>
+                </div>
+                <div id="game-content-area" class="min-h-[250px] flex flex-col justify-center items-center"></div>
+            </div>
+        </section>
+
+        <section id="game-race" class="screen-view-block hidden max-w-2xl mx-auto text-center">
+            <button onclick="showScreen('main-menu')" class="mb-4 bg-white hover:bg-slate-100 font-bold py-2 px-5 rounded-2xl shadow-xs border border-slate-200 text-sm transition">
+                🛑 Leave Track
+            </button>
+            <div class="bg-slate-800 p-6 rounded-3xl shadow-xl border-4 border-slate-700 text-white relative overflow-hidden">
+                <h2 class="text-2xl font-bold text-amber-400 mb-2">🏎️ Pronunciation Speedway!</h2>
+                <p class="text-xs text-slate-300 mb-4">Pronounce correctly to accelerate! Reach 100% before the rival ghost car beats you!</p>
+                
+                <div class="bg-slate-900 rounded-2xl p-4 flex flex-col gap-6 relative mb-6 border-2 border-dashed border-slate-700">
+                    <div class="relative h-10 w-full bg-slate-950/60 rounded-lg flex items-center">
+                        <span class="absolute left-2 text-xs font-bold text-emerald-400 z-10">YOU</span>
+                        <div id="player-car" class="absolute text-3xl transition-all duration-500 ease-out" style="left: 0%;">🏎️</div>
+                        <div class="absolute right-2 text-xl font-bold text-white opacity-40">🏁</div>
+                    </div>
+                    <div class="relative h-10 w-full bg-slate-950/60 rounded-lg flex items-center">
+                        <span class="absolute left-2 text-xs font-bold text-rose-400 z-10">RIVAL</span>
+                        <div id="rival-car" class="absolute text-3xl transition-all duration-500 ease-out" style="left: 0%;">👻🏎️</div>
+                        <div class="absolute right-2 text-xl font-bold text-white opacity-40">🏁</div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950/40 p-4 rounded-2xl border-2 border-indigo-500/40 max-w-sm mx-auto">
+                    <span id="race-icon" class="text-4xl block mb-1">🎯</span>
+                    <p class="text-xs text-indigo-300 uppercase font-bold tracking-widest">Say this phrase:</p>
+                    <h3 id="race-target" class="text-2xl font-bold text-white my-1">Loading...</h3>
+                    <p id="race-pron" class="text-xs text-slate-400 font-medium italic"></p>
+                    
+                    <button onclick="triggerRaceListening()" class="mt-4 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 px-6 rounded-xl text-sm transition shadow-md w-full flex items-center justify-center gap-2">
+                        🎙️ Tap & Speak!
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="game-penguin" class="screen-view-block hidden max-w-4xl mx-auto">
+            <button onclick="showScreen('main-menu')" class="mb-4 bg-white hover:bg-slate-100 font-bold py-2 px-5 rounded-2xl shadow-xs border border-slate-200 text-sm transition">
+                ⬅️ Back to Menu
+            </button>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 bg-white p-6 rounded-3xl shadow-md border-4 border-sky-100">
+                
+                <div class="md:col-span-1 bg-gradient-to-b from-sky-200 to-blue-300 rounded-2xl p-6 flex flex-col items-center justify-center min-h-[300px] relative shadow-inner">
+                    <div class="absolute top-2 left-2 bg-white/70 px-2 py-0.5 rounded-md font-bold text-xs text-blue-700">Pingo Stage</div>
+                    
+                    <div class="relative flex flex-col items-center justify-center scale-125">
+                        <div id="pingo-hat" class="text-4xl absolute -top-7 opacity-0 transition duration-300">🤠</div>
+                        <div class="text-8xl select-none z-10 filter drop-shadow-md">🐧</div>
+                        <div id="pingo-body" class="text-5xl absolute top-6 opacity-0 transition duration-300 z-20">👕</div>
+                        <div id="pingo-shoes" class="text-3xl absolute -bottom-3 opacity-0 transition duration-300 z-20">👟</div>
+                    </div>
+
+                    <p id="pingo-status" class="mt-8 text-center bg-white/80 px-3 py-1 rounded-xl text-xs font-semibold text-slate-600">Brrr! Help me dress up!</p>
+                </div>
+
+                <div class="md:col-span-2 flex flex-col justify-between">
+                    <div>
+                        <h2 class="text-2xl font-bold text-sky-600 mb-1">🐧 Dress Pingo the Penguin!</h2>
+                        <p class="text-sm text-slate-500 mb-4">Click any clothing accessory card below, practice its speech name into the microphone, and unlock it dynamically to build up Pingo's cute outfit!</p>
+                        
+                        <div id="penguin-closet-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+                    </div>
+                    
+                    <div id="pingo-mic-box" class="mt-6 bg-slate-50 p-4 rounded-2xl border-2 border-dashed border-slate-200 text-center hidden">
+                        <p class="text-xs uppercase font-bold tracking-wider text-slate-400">Target item Selected:</p>
+                        <h4 id="pingo-target-title" class="text-xl font-bold text-slate-700">None</h4>
+                        <p id="pingo-target-pron" class="text-xs text-slate-400 mb-3"></p>
+                        <button id="pingo-speak-trigger" class="bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 px-6 rounded-xl text-sm transition inline-flex items-center gap-1">
+                            🎙️ Tap & Unlock Item
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="voice-modal" class="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 hidden z-50">
+        <div id="voice-card" class="bg-white p-6 rounded-3xl max-w-xs w-full text-center shadow-xl border-4 transform transition-all duration-300">
+            <div id="voice-emoji" class="text-6xl mb-3 animate-bounce">🎙️</div>
+            <h3 id="voice-title" class="text-2xl font-bold mb-1">Listening...</h3>
+            <p id="voice-message" class="text-slate-600 text-sm mb-3">Speak now...</p>
+            <p id="voice-tip" class="text-xs text-amber-700 bg-amber-50 p-2 rounded-lg hidden"></p>
+            <button onclick="closeVoiceModal()" class="mt-4 bg-slate-100 hover:bg-slate-200 text-xs font-bold py-2 px-4 rounded-xl transition">
+                Cancel
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const vocabularyData = {
+            colors: [
+                { en: "Red", es: "Rojo", pron: "red", icon: "🔴" },
+                { en: "Blue", es: "Azul", pron: "blú", icon: "🔵" },
+                { en: "Yellow", es: "Amarillo", pron: "iélou", icon: "🟡" },
+                { en: "Green", es: "Verde", pron: "grín", icon: "🟢" },
+                { en: "Pink", es: "Rosa", pron: "pinc", icon: "🌸" },
+                { en: "Orange", es: "Naranja", pron: "órench", icon: "🍊" },
+                { en: "Purple", es: "Morado", pron: "pérpol", icon: "🍇" },
+                { en: "Brown", es: "Marrón", pron: "bráun", icon: "🟫" },
+                { en: "Black", es: "Negro", pron: "blac", icon: "⚫" },
+                { en: "White", es: "Blanco", pron: "uáit", icon: "⚪" },
+                { en: "Gray", es: "Gris", pron: "gréi", icon: "🪙" },
+                { en: "Gold", es: "Dorado", pron: "góuld", icon: "👑" },
+                { en: "Silver", es: "Plateado", pron: "sílver", icon: "🥈" },
+                { en: "Turquoise", es: "Turquesa", pron: "tércois", icon: "💎" },
+                { en: "Violet", es: "Violeta", pron: "váiolat", icon: "🔮" },
+                { en: "Beige", es: "Beige", pron: "béich", icon: "🏼" },
+                { en: "Navy Blue", es: "Azul Marino", pron: "néivi blú", icon: "⚓" },
+                { en: "Sky Blue", es: "Azul Cielo", pron: "scái blú", icon: "☁️" },
+                { en: "Lime Green", es: "Verde Lima", pron: "láim grín", icon: "🍏" },
+                { en: "Peach", es: "Durazno", pron: "pích", icon: "🍑" },
+                { en: "Magenta", es: "Magenta", pron: "machénta", icon: "🌺" },
+                { en: "Bronze", es: "Bronce", pron: "bróns", icon: "🥉" },
+                { en: "Coral", es: "Coral", pron: "córal", icon: "🪸" },
+                { en: "Olive Green", es: "Verde Oliva", pron: "óliv grín", icon: "🫒" },
+                { en: "Lavender", es: "Lavanda", pron: "lávender", icon: "🪻" },
+                { en: "Mustard", es: "Mostaza", pron: "mástard", icon: "🟡" },
+                { en: "Salmon", es: "Salmón", pron: "sámon", icon: "🍣" },
+                { en: "Crimson", es: "Carmesí", pron: "crímson", icon: "🌹" },
+                { en: "Emerald", es: "Esmeralda", pron: "émerald", icon: "💚" },
+                { en: "Mint", es: "Menta", pron: "mint", icon: "🌿" }
+            ],
+            fruits: [
+                { en: "Apple", es: "Manzana", pron: "ápol", icon: "🍎" },
+                { en: "Banana", es: "Plátano", pron: "banána", icon: "🍌" },
+                { en: "Strawberry", es: "Fresa", pron: "stróberi", icon: "🍓" },
+                { en: "Orange", es: "Naranja", pron: "órench", icon: "🍊" },
+                { en: "Grapes", es: "Uvas", pron: "gréips", icon: "🍇" },
+                { en: "Watermelon", es: "Sandía", pron: "uátermelon", icon: "🍉" },
+                { en: "Pineapple", es: "Piña", pron: "páineapol", icon: "🍍" },
+                { en: "Lemon", es: "Limón", pron: "lémon", icon: "🍋" },
+                { en: "Peach", es: "Durazno", pron: "pích", icon: "🍑" },
+                { en: "Cherry", es: "Cereza", pron: "chéri", icon: "🍒" },
+                { en: "Mango", es: "Mango", pron: "mángou", icon: "🥭" },
+                { en: "Pear", es: "Pera", pron: "pér", icon: "🍐" },
+                { en: "Melon", es: "Melón", pron: "mélon", icon: "🍈" },
+                { en: "Kiwi", es: "Kiwi", pron: "cíui", icon: "🥝" },
+                { en: "Coconut", es: "Coco", pron: "cóconat", icon: "🥥" },
+                { en: "Papaya", es: "Papaya", pron: "papáia", icon: "🥭" },
+                { en: "Avocado", es: "Aguacate", pron: "avocádou", icon: "🥑" },
+                { en: "Plum", es: "Ciruela", pron: "plam", icon: "🫐" },
+                { en: "Fig", es: "Higo", pron: "fig", icon: "🫚" },
+                { en: "Lime", es: "Lima", pron: "láim", icon: "💚" },
+                { en: "Blueberry", es: "Arándano", pron: "blúberi", icon: "🫐" },
+                { en: "Raspberry", es: "Frambuesa", pron: "rásberi", icon: "🍧" },
+                { en: "Blackberry", es: "Zarzamora", pron: "blácberi", icon: "🍇" },
+                { en: "Pomegranate", es: "Granada", pron: "pómgranat", icon: "🍅" },
+                { en: "Passion Fruit", es: "Maracuyá", pron: "páshon frut", icon: "🍹" },
+                { en: "Apricot", es: "Albaricoque", pron: "éipricot", icon: "🍑" },
+                { en: "Mandarin", es: "Mandarina", pron: "mándarin", icon: "🍊" },
+                { en: "Grapefruit", es: "Toronja", pron: "gréipfrut", icon: "🍊" },
+                { en: "Guava", es: "Guayaba", pron: "guáva", icon: "🍏" },
+                { en: "Dragon Fruit", es: "Fruta del Dragón", pron: "drágon frut", icon: "🐲" }
+            ],
+            animals: [
+                { en: "Dog", es: "Perro", pron: "dog", icon: "🐶" },
+                { en: "Cat", es: "Gato", pron: "cat", icon: "🐱" },
+                { en: "Lion", es: "León", pron: "láion", icon: "🦁" },
+                { en: "Tiger", es: "Tigre", pron: "táiguer", icon: "🐯" },
+                { en: "Elephant", es: "Elefante", pron: "élefant", icon: "🐘" },
+                { en: "Monkey", es: "Mono", pron: "mánqui", icon: "🐵" },
+                { en: "Bear", es: "Oso", pron: "bér", icon: "🐻" },
+                { en: "Rabbit", es: "Conejo", pron: "rábit", icon: "🐰" },
+                { en: "Fox", es: "Zorro", pron: "fox", icon: "🦊" },
+                { en: "Giraffe", es: "Jirafa", pron: "chiráff", icon: "🦒" },
+                { en: "Zebra", es: "Cebra", pron: "síbra", icon: "🦓" },
+                { en: "Dolphin", es: "Delfín", pron: "dólfin", icon: "🐬" },
+                { en: "Shark", es: "Tiburón", pron: "shárc", icon: "🦈" },
+                { en: "Whale", es: "Ballena", pron: "uéil", icon: "🐋" },
+                { en: "Octopus", es: "Pulpo", pron: "óctopus", icon: "🐙" },
+                { en: "Penguin", es: "Pingüino", pron: "pénguin", icon: "🐧" },
+                { en: "Frog", es: "Rana", pron: "frog", icon: "🐸" },
+                { en: "Turtle", es: "Tortuga", pron: "tértol", icon: "🐢" },
+                { en: "Bird", es: "Pájaro", pron: "bérd", icon: "🐦" },
+                { en: "Owl", es: "Búho", pron: "ául", icon: "🦉" },
+                { en: "Cow", es: "Vaca", pron: "cáu", icon: "🐮" },
+                { en: "Horse", es: "Caballo", pron: "jors", icon: "🐴" },
+                { en: "Pig", es: "Cerdo", pron: "pig", icon: "🐷" },
+                { en: "Sheep", es: "Oveja", pron: "shíp", icon: "🐑" },
+                { en: "Chicken", es: "Pollo", pron: "chíquen", icon: "🐔" },
+                { en: "Duck", es: "Pato", pron: "dac", icon: "🦆" },
+                { en: "Mouse", es: "Ratón", pron: "máus", icon: "🐭" },
+                { en: "Bee", es: "Abeja", pron: "bí", icon: "🐝" },
+                { en: "Butterfly", es: "Mariposa", pron: "báterflai", icon: "🦋" },
+                { en: "Kangaroo", es: "Canguro", pron: "cangurú", icon: "🦘" }
+            ],
+            clothes: [
+                { en: "T-shirt", es: "Camiseta", pron: "tíshert", icon: "👕", type: "body" },
+                { en: "Pants", es: "Pantalones", pron: "pants", icon: "👖", type: "body" },
+                { en: "Shoes", es: "Zapatos", pron: "shús", icon: "👟", type: "shoes" },
+                { en: "Dress", es: "Vestido", pron: "dres", icon: "👗", type: "body" },
+                { en: "Skirt", es: "Falda", pron: "squért", icon: "👗", type: "body" },
+                { en: "Socks", es: "Calcetines", pron: "sacs", icon: "🧦", type: "shoes" },
+                { en: "Hat", es: "Sombrero", pron: "jat", icon: "🎩", type: "hat" },
+                { en: "Cap", es: "Gorra", pron: "cap", icon: "🧢", type: "hat" },
+                { en: "Coat", es: "Abrigo", pron: "cóut", icon: "🧥", type: "body" },
+                { en: "Jacket", es: "Chaqueta", pron: "cháquet", icon: "🧥", type: "body" },
+                { en: "Sweater", es: "Suéter", pron: "suéter", icon: "👚", type: "body" },
+                { en: "Boots", es: "Botas", pron: "búts", icon: "🥾", type: "shoes" },
+                { en: "Gloves", es: "Guantes", pron: "glávs", icon: "🧤", type: "body" },
+                { en: "Scarf", es: "Bufanda", pron: "scarf", icon: "🧣", type: "hat" },
+                { en: "Pajamas", es: "Pijama", pron: "pachámas", icon: "🛌", type: "body" },
+                { en: "Swimsuit", es: "Traje de baño", pron: "suímsut", icon: "🩱", type: "body" },
+                { en: "Belt", es: "Cinturón", pron: "belt", icon: "🎗️", type: "body" },
+                { en: "Tie", es: "Corbata", pron: "tái", icon: "👔", type: "body" },
+                { en: "Glasses", es: "Gafas", pron: "glásis", icon: "👓", type: "hat" },
+                { en: "Watch", es: "Reloj", pron: "uátch", icon: "⌚", type: "body" },
+                { en: "Ring", es: "Anillo", pron: "ring", icon: "💍", type: "body" },
+                { en: "Raincoat", es: "Chubasquero", pron: "réincout", icon: "🧥", type: "body" },
+                { en: "Sneakers", es: "Zapatillas", pron: "sníquers", icon: "👟", type: "shoes" },
+                { en: "Sandals", es: "Sandalias", pron: "sándals", icon: "🩴", type: "shoes" },
+                { en: "Slippers", es: "Pantuflas", pron: "slípers", icon: "🩴", type: "shoes" },
+                { en: "Shirt", es: "Camisa", pron: "shért", icon: "👔", type: "body" },
+                { en: "Blouse", es: "Blusa", pron: "bláus", icon: "👚", type: "body" },
+                { en: "Shorts", es: "Pantalones cortos", pron: "shorts", icon: "🩳", type: "body" },
+                { en: "Vest", es: "Chaleco", pron: "vest", icon: "🦺", type: "body" },
+                { en: "Wallet", es: "Cartera", pron: "uólet", icon: "👛", type: "body" }
+            ],
+            numbers: [
+                { en: "One", es: "Uno", pron: "uán", icon: "1️⃣" },
+                { en: "Two", es: "Dos", pron: "tú", icon: "2️⃣" },
+                { en: "Three", es: "Tres", pron: "zrí", icon: "3️⃣" },
+                { en: "Four", es: "Cuatro", pron: "fór", icon: "4️⃣" },
+                { en: "Five", es: "Cinco", pron: "fáiv", icon: "5️⃣" },
+                { en: "Six", es: "Seis", pron: "sics", icon: "6️⃣" },
+                { en: "Seven", es: "Siete", pron: "séven", icon: "7️⃣" },
+                { en: "Eight", es: "Ocho", pron: "éit", icon: "8️⃣" },
+                { en: "Nine", es: "Nueve", pron: "náin", icon: "9️⃣" },
+                { en: "Ten", es: "Diez", pron: "ten", icon: "🔟" },
+                { en: "Eleven", es: "Once", pron: "iléven", icon: "🔢" },
+                { en: "Twelve", es: "Doce", pron: "tuélv", icon: "🔢" },
+                { en: "Thirteen", es: "Trece", pron: "zertín", icon: "🔢" },
+                { en: "Fourteen", es: "Catorce", pron: "fortín", icon: "🔢" },
+                { en: "Fifteen", es: "Quince", pron: "fiftín", icon: "🔢" },
+                { en: "Sixteen", es: "Dieciséis", pron: "sicstín", icon: "🔢" },
+                { en: "Seventeen", es: "Diecisiete", pron: "seventín", icon: "🔢" },
+                { en: "Eighteen", es: "Dieciocho", pron: "eitín", icon: "🔢" },
+                { en: "Nineteen", es: "Diecinueve", pron: "naintín", icon: "🔢" },
+                { en: "Twenty", es: "Veinte", pron: "tuénti", icon: "🔢" },
+                { en: "Twenty-one", es: "Veintiuno", pron: "tuénti uán", icon: "🔢" },
+                { en: "Twenty-two", es: "Veintidós", pron: "tuénti tú", icon: "🔢" },
+                { en: "Twenty-three", es: "Veintitrés", pron: "tuénti zrí", icon: "🔢" },
+                { en: "Twenty-four", es: "Veinticuatro", pron: "tuénti fór", icon: "🔢" },
+                { en: "Twenty-five", es: "Veinticinco", pron: "tuénti fáiv", icon: "🔢" },
+                { en: "Twenty-six", es: "Veintiséis", pron: "tuénti sics", icon: "🔢" },
+                { en: "Twenty-seven", es: "Veintisiete", pron: "tuénti séven", icon: "🔢" },
+                { en: "Twenty-eight", es: "Veintiocho", pron: "tuénti éit", icon: "🔢" },
+                { en: "Twenty-nine", es: "Veintinueve", pron: "tuénti náin", icon: "🔢" },
+                { en: "Thirty", es: "Treinta", pron: "zertí", icon: "🔢" }
+            ],
+            questions: [
+                { en: "What's your name?", es: "What's your name?", pron: "uats ior néim", icon: "👋" },
+                { en: "How are you?", es: "How are you?", pron: "jau ar iú", icon: "😊" },
+                { en: "Where do you live?", es: "Where do you live?", pron: "uér du iú liv", icon: "🏠" },
+                { en: "How old are you?", es: "How old are you?", pron: "jau óuld ar iú", icon: "🎂" },
+                { en: "What's your favorite color?", es: "What's your favorite color?", pron: "uats ior féivorit cólor", icon: "🎨" },
+                { en: "Do you like apples?", es: "Do you like apples?", pron: "du iú láic ápols", icon: "🍎" },
+                { en: "What is this?", es: "What is this?", pron: "uát is díz", icon: "❓" },
+                { en: "Can you help me?", es: "Can you help me?", pron: "can iú jelp mí", icon: "🤝" },
+                { en: "Where is the bathroom?", es: "Where is the bathroom?", pron: "uér is de bázrum", icon: "🚽" },
+                { en: "I love you", es: "I love you", pron: "ái lav iú", icon: "❤️" },
+                { en: "Good morning", es: "Good morning", pron: "gud mórning", icon: "☀️" },
+                { en: "Good night", es: "Good night", pron: "gud náit", icon: "🌙" },
+                { en: "Thank you very much", es: "Thank you very much", pron: "zánc iú véri mach", icon: "🙏" },
+                { en: "What time is it?", es: "What time is it?", pron: "uát táim is ít", icon: "⌚" },
+                { en: "Nice to meet you", es: "Nice to meet you", pron: "náis tu mít iú", icon: "🤝" },
+                { en: "See you later", es: "See you later", pron: "sí iú léiter", icon: "👋" },
+                { en: "What is your favorite animal?", es: "What is your favorite animal?", pron: "uát is ior féivorit ánimal", icon: "🦁" },
+                { en: "Where is my dog?", es: "Where is my dog?", pron: "uér is mái dog", icon: "🐶" },
+                { en: "How is the weather?", es: "How is the weather?", pron: "jau is de uéder", icon: "🌤️" },
+                { en: "It is sunny", es: "It is sunny", pron: "ít is sáni", icon: "☀️" },
+                { en: "It is raining", es: "It is raining", pron: "ít is réining", icon: "🌧️" },
+                { en: "I am hungry", es: "I am hungry", pron: "ái am jángri", icon: "🍔" },
+                { en: "I am thirsty", es: "I am thirsty", pron: "ái am zérsti", icon: "🥤" },
+                { en: "Let's play together", es: "Let's play together", pron: "lets pléi tuguéder", icon: "⚽" },
+                { en: "Who is your teacher?", es: "Who is your teacher?", pron: "jú is ior tícher", icon: "👩‍🏫" },
+                { en: "Where is my backpack?", es: "Where is my backpack?", pron: "uér is mái bácpac", icon: "🎒" },
+                { en: "Open the door", es: "Open the door", pron: "óupen de dór", icon: "🚪" },
+                { en: "Close the window", es: "Close the window", pron: "clóus de uíndou", icon: "🪟" },
+                { en: "Happy birthday", es: "Happy birthday", pron: "jápi bérzdei", icon: "🎉" },
+                { en: "You are my friend", es: "You are my friend", pron: "iú ar mái frend", icon: "🧑‍🤝‍🧑" }
+            ]
+        };
+
+        // GLOBAL STATES
+        let userStars = 0;
+        let userBadges = 0;
+        let userLevel = 1;
+        let currentTargetWord = "";
+        let activeGameType = "";
+        let currentGameCorrectItem = null;
+
+        // NEW MODAL/ROUTING STATE FOR ENHANCED GAMES
+        let playerProgress = 0;
+        let rivalProgress = 0;
+        let raceInterval = null;
+        let pingoSelectedCloth = null;
+
+        // NAVIGATION ENGINE
+        function showScreen(screenId) {
+            // Clear track running loops if switching screens
+            if(raceInterval) clearInterval(raceInterval);
+            document.querySelectorAll('.screen-view-block').forEach(s => s.classList.add('hidden'));
+            document.getElementById(screenId).classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        function openCategory(categoryKey) {
+            const items = vocabularyData[categoryKey] || [];
+            document.getElementById('category-title').textContent = categoryKey;
+            
+            const gridEl = document.getElementById('vocabulary-grid');
+            gridEl.innerHTML = '';
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-white p-5 rounded-3xl shadow-xs border-2 border-slate-100 flex flex-col items-center text-center relative group";
+                
+                card.innerHTML = `
+                    <div class="text-5xl mb-3 transform group-hover:scale-110 transition duration-200">${item.icon}</div>
+                    <h3 class="text-xl font-bold text-slate-800 leading-tight">${item.en}</h3>
+                    <p class="text-[11px] text-slate-400 mt-1 bg-slate-50 px-2.5 py-0.5 rounded-full font-medium">Spoken like: "${item.pron}"</p>
+                    
+                    <div class="flex gap-2 mt-4 w-full">
+                        <button onclick="speakText('${item.en.replace(/'/g, "\\'")}')" class="flex-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 font-bold py-1.5 px-2 rounded-xl text-xs transition flex items-center justify-center gap-1">
+                            🔊 Hear
+                        </button>
+                        <button onclick="startListening('${item.en.replace(/'/g, "\\'")}')" class="flex-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-600 font-bold py-1.5 px-2 rounded-xl text-xs transition flex items-center justify-center gap-1">
+                            🎙️ Say It
+                        </button>
+                    </div>
+                `;
+                gridEl.appendChild(card);
+            });
+
+            showScreen('category-view');
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.8;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // WEB SPEECH ENGINE INTEGRATION
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition = null;
+        let activeSpeechContext = "generic"; // generic | race | penguin
+
+        if (SpeechRecognition) {
+            recognition = new SpeechRecognition();
+            recognition.lang = 'en-US';
+            recognition.interimResults = false;
+            
+            recognition.onresult = (event) => {
+                const resultText = event.results[0][0].transcript.toLowerCase().replace(/[?.!,]/g, "").trim();
+                const target = currentTargetWord.toLowerCase().replace(/[?.!,]/g, "").trim();
+                
+                if (resultText === target || target.includes(resultText) && resultText.length > 1) {
+                    if (activeSpeechContext === "generic") {
+                        triggerSuccessCelebration();
+                    } else if (activeSpeechContext === "race") {
+                        processRaceSpeechMatch(true);
+                    } else if (activeSpeechContext === "penguin") {
+                        processPenguinSpeechMatch(true);
+                    }
+                } else {
+                    if (activeSpeechContext === "generic") {
+                        triggerFailureFeedback(resultText);
+                    } else if (activeSpeechContext === "race") {
+                        processRaceSpeechMatch(false);
+                    } else if (activeSpeechContext === "penguin") {
+                        processPenguinSpeechMatch(false);
+                    }
+                }
+            };
+            
+            recognition.onerror = () => {
+                if(activeSpeechContext === "generic") triggerFailureFeedback("Speech error");
+            };
+        }
+
+        function startListening(word) {
+            if (!recognition) {
+                alert("Please use Google Chrome or Microsoft Edge to enjoy voice features.");
+                return;
+            }
+            activeSpeechContext = "generic";
+            currentTargetWord = word;
+            
+            const modal = document.getElementById('voice-modal');
+            document.getElementById('voice-emoji').textContent = "🎙️";
+            document.getElementById('voice-title').textContent = "I'm Listening!";
+            document.getElementById('voice-message').textContent = `Say out loud: "${word}"`;
+            document.getElementById('voice-tip').classList.add('hidden');
+            
+            document.getElementById('voice-card').className = "bg-white p-6 rounded-3xl max-w-xs w-full text-center shadow-xl border-4 border-indigo-400";
+            modal.classList.remove('hidden');
+            recognition.start();
+        }
+
+        function closeVoiceModal() {
+            document.getElementById('voice-modal').classList.add('hidden');
+            if(recognition) recognition.stop();
+        }
+
+        function triggerSuccessCelebration() {
+            document.getElementById('voice-emoji').textContent = "⭐";
+            document.getElementById('voice-title').textContent = "⭐ GOOD JOB! ⭐";
+            document.getElementById('voice-message').innerHTML = `<span class="text-xl font-bold text-emerald-600">🎉 Incredible Pronunciation!</span>`;
+            confetti({ particleCount: 60, spread: 50, origin: { y: 0.6 } });
+            addStars(5);
+            setTimeout(closeVoiceModal, 1300);
+        }
+
+        function triggerFailureFeedback(saidText) {
+            document.getElementById('voice-emoji').textContent = "🦊";
+            document.getElementById('voice-title').textContent = "Keep Trying!";
+            document.getElementById('voice-message').innerHTML = `You said: <span class="text-rose-500 font-bold">"${saidText || '...'}"</span>`;
+            document.getElementById('voice-tip').textContent = `Try saying "${currentTargetWord}" again!`;
+            document.getElementById('voice-tip').classList.remove('hidden');
+            document.getElementById('voice-card').className = "bg-white p-6 rounded-3xl max-w-xs w-full text-center shadow-xl border-4 border-amber-400";
+        }
+
+        // REWARDS MANAGEMENT ENGINE
+        function addStars(amount) {
+            userStars += amount;
+            document.getElementById('star-count').textContent = userStars;
+            
+            let progress = (userStars % 50) * 2;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            
+            let newLevel = Math.floor(userStars / 50) + 1;
+            if (newLevel > userLevel) {
+                userLevel = newLevel;
+                userBadges++;
+                document.getElementById('user-level').textContent = userLevel;
+                document.getElementById('badge-count').textContent = `${userBadges} Badges`;
+                alert(`🏆 Level Up! Welcome to Level ${userLevel}! You unlocked a new achievement Badge! 🎉`);
+            }
+        }
+
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        }
+
+        function getRandomWord() {
+            const keys = Object.keys(vocabularyData);
+            const randomKey = keys[Math.floor(Math.random() * keys.length)];
+            const list = vocabularyData[randomKey];
+            return list[Math.floor(Math.random() * list.length)];
+        }
+
+        function getMultipleOptions(correctItem, count = 3) {
+            const options = [correctItem];
+            while(options.length < count) {
+                const option = getRandomWord();
+                if(!options.some(opt => opt.en === option.en)) {
+                    options.push(option);
+                }
+            }
+            return options.sort(() => Math.random() - 0.5);
+        }
+
+        // ORIGINAL UTILITY GAME CODE FOR COMPATIBILITY
+        function startGame(gameType) {
+            activeGameType = gameType;
+            showScreen('game-playground');
+            nextGameRound();
+        }
+
+        function nextGameRound() {
+            const area = document.getElementById('game-content-area');
+            area.innerHTML = '';
+            currentGameCorrectItem = getRandomWord();
+            const choices = getMultipleOptions(currentGameCorrectItem, 3);
+
+            if (activeGameType === 'listen-choose') {
+                const speakBtn = document.createElement('button');
+                speakBtn.className = "bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-3 px-6 rounded-2xl mb-6 shadow-md flex items-center gap-1 animate-bounce";
+                speakBtn.innerHTML = "🔊 Hear Audio Challenge";
+                speakBtn.onclick = () => speakText(currentGameCorrectItem.en);
+                area.appendChild(speakBtn);
+                speakText(currentGameCorrectItem.en);
+
+                const container = document.createElement('div');
+                container.className = "grid grid-cols-3 gap-4 w-full";
+                choices.forEach(choice => {
+                    const btn = document.createElement('button');
+                    btn.className = "bg-slate-50 hover:bg-indigo-50 border-2 border-slate-100 p-6 rounded-2xl text-4xl shadow-sm transition transform hover:-translate-y-1 flex flex-col items-center justify-center gap-2";
+                    btn.innerHTML = `<span>${choice.icon}</span><span class="text-xs font-bold tracking-wide text-slate-400">${choice.en}</span>`;
+                    btn.onclick = () => verifyGameAnswer(choice.en, currentGameCorrectItem.en, btn);
+                    container.appendChild(btn);
+                });
+                area.appendChild(container);
+            } else if (activeGameType === 'match-word') {
+                const header = document.createElement('div');
+                header.className = "text-center mb-6";
+                header.innerHTML = `<div class="text-6xl mb-2">${currentGameCorrectItem.icon}</div><div class="text-2xl font-bold text-slate-700">${currentGameCorrectItem.en}</div>`;
+                area.appendChild(header);
+
+                const container = document.createElement('div');
+                container.className = "flex flex-col gap-3 w-full max-w-sm";
+                choices.forEach(choice => {
+                    const btn = document.createElement('button');
+                    btn.className = "bg-white hover:bg-sky-50 border-2 border-slate-100 py-3 px-4 rounded-xl text-sm font-bold text-slate-700 flex justify-between";
+                    btn.innerHTML = `<span>Spoken like: "${choice.pron}"</span> <span>✨</span>`;
+                    btn.onclick = () => verifyGameAnswer(choice.en, currentGameCorrectItem.en, btn);
+                    container.appendChild(btn);
+                });
+                area.appendChild(container);
+            } else if (activeGameType === 'quiz') {
+                const header = document.createElement('div');
+                header.className = "text-center mb-6";
+                header.innerHTML = `<div class="text-5xl mb-2">${currentGameCorrectItem.icon}</div><h3 class="text-xl font-bold">What is this matching item?</h3>`;
+                area.appendChild(header);
+
+                const container = document.createElement('div');
+                container.className = "grid grid-cols-1 gap-3 w-full max-w-sm";
+                choices.forEach(choice => {
+                    const btn = document.createElement('button');
+                    btn.className = "bg-white hover:bg-emerald-50 border-2 border-slate-100 py-3 px-5 rounded-2xl text-base font-bold text-slate-700 shadow-xs";
+                    btn.textContent = choice.en;
+                    btn.onclick = () => verifyGameAnswer(choice.en, currentGameCorrectItem.en, btn);
+                    container.appendChild(btn);
+                });
+                area.appendChild(container);
+            }
+        }
+
+        function verifyGameAnswer(selectedWord, correctWord, elementHTML) {
+            if (selectedWord === correctWord) {
+                elementHTML.className += " border-emerald-500 bg-emerald-100 text-emerald-800 scale-105 pointer-events-none";
+                confetti({ particleCount: 30, spread: 30, origin: { y: 0.6 } });
+                addStars(10);
+                setTimeout(nextGameRound, 1200);
+            } else {
+                elementHTML.className += " border-rose-400 bg-rose-100 text-rose-700 pointer-events-none";
+                speakText("Try again!");
+            }
+        }
+
+        // ==========================================
+        // NEW ADVANCED COMPONENT 1: SPEEDWAY RACER GAME
+        // ==========================================
+        function startRaceGame() {
+            if (!recognition) {
+                alert("Microphone hardware access required for this speedway game mode.");
+                return;
+            }
+            playerProgress = 0;
+            rivalProgress = 0;
+            document.getElementById('player-car').style.left = "0%";
+            document.getElementById('rival-car').style.left = "0%";
+            
+            showScreen('game-race');
+            setupNextRaceTarget();
+
+            // Run AI Ghost Rival system tick interval loop
+            raceInterval = setInterval(() => {
+                rivalProgress += Math.floor(Math.random() * 4) + 1;
+                if(rivalProgress > 90) rivalProgress = 90; // clamp near line giving child chance
+                document.getElementById('rival-car').style.left = `${rivalProgress}%`;
+            }, 2500);
+        }
+
+        function setupNextRaceTarget() {
+            const randomItem = getRandomWord();
+            currentTargetWord = randomItem.en;
+            
+            document.getElementById('race-icon').textContent = randomItem.icon;
+            document.getElementById('race-target').textContent = randomItem.en;
+            document.getElementById('race-pron').textContent = `Spoken like: "${randomItem.pron}"`;
+            speakText(randomItem.en);
+        }
+
+        function triggerRaceListening() {
+            activeSpeechContext = "race";
+            recognition.start();
+        }
+
+        function processRaceSpeechMatch(isCorrect) {
+            if (isCorrect) {
+                playerProgress += 25;
+                document.getElementById('player-car').style.left = `${playerProgress}%`;
+                speakText("Perfect boost!");
+                confetti({ particleCount: 20, spread: 20 });
+                
+                if (playerProgress >= 90) {
+                    clearInterval(raceInterval);
+                    setTimeout(() => {
+                        confetti({ particleCount: 150, spread: 80 });
+                        alert("🏆 VICTORY! You outpaced the Ghost Car and won the Speedway Tournament! (+30 Stars)");
+                        addStars(30);
+                        showScreen('main-menu');
+                    }, 600);
+                } else {
+                    setTimeout(setupNextRaceTarget, 1000);
+                }
+            } else {
+                alert("The engine sputtered! Incorrect speech pattern match, try that phrase again.");
+            }
+        }
+
+        // ==========================================
+        // NEW ADVANCED COMPONENT 2: DRESS PINGO THE PENGUIN
+        // ==========================================
+        function startPenguinGame() {
+            // Reset outfit layer visibility classes safely
+            document.getElementById('pingo-hat').style.opacity = "0";
+            document.getElementById('pingo-body').style.opacity = "0";
+            document.getElementById('pingo-shoes').style.opacity = "0";
+            document.getElementById('pingo-status').textContent = "Brrr! I am cold! Help me dress up!";
+            
+            document.getElementById('pingo-mic-box').classList.add('hidden');
+            showScreen('game-penguin');
+            
+            // Render specific clothing catalog pool
+            const closetContainer = document.getElementById('penguin-closet-grid');
+            closetContainer.innerHTML = '';
+
+            const clothesList = vocabularyData.clothes.slice(0, 12); // get a diverse set of 12 items
+            clothesList.forEach(item => {
+                const itemCard = document.createElement('div');
+                itemCard.className = "bg-slate-50 hover:bg-sky-50 p-3 rounded-2xl border-2 border-slate-100 cursor-pointer flex flex-col items-center text-center transition transform hover:scale-105 shadow-xs";
+                itemCard.innerHTML = `
+                    <div class="text-3xl mb-1">${item.icon}</div>
+                    <div class="text-xs font-bold text-slate-700 leading-tight">${item.en}</div>
+                    <div class="text-[10px] text-slate-400 italic">Tap item</div>
+                `;
+                itemCard.onclick = () => selectPenguinClosetItem(item, itemCard);
+                closetContainer.appendChild(itemCard);
+            });
+        }
+
+        function selectPenguinClosetItem(item, elementCard) {
+            pingoSelectedCloth = item;
+            currentTargetWord = item.en;
+            
+            document.getElementById('pingo-target-title').textContent = `${item.icon} ${item.en}`;
+            document.getElementById('pingo-target-pron').textContent = `Pronunciation: "${item.pron}"`;
+            
+            const micBox = document.getElementById('pingo-mic-box');
+            micBox.classList.remove('hidden');
+            
+            document.getElementById('pingo-speak-trigger').onclick = () => {
+                activeSpeechContext = "penguin";
+                recognition.start();
+            };
+            speakText(item.en);
+        }
+
+        function processPenguinSpeechMatch(isCorrect) {
+            if (isCorrect) {
+                const item = pingoSelectedCloth;
+                
+                // Mount item onto visual layered target node contextually
+                if (item.type === "hat") {
+                    const el = document.getElementById('pingo-hat');
+                    el.textContent = item.icon;
+                    el.style.opacity = "1";
+                } else if (item.type === "shoes") {
+                    const el = document.getElementById('pingo-shoes');
+                    el.textContent = item.icon;
+                    el.style.opacity = "1";
+                } else {
+                    const el = document.getElementById('pingo-body');
+                    el.textContent = item.icon;
+                    el.style.opacity = "1";
+                }
+
+                document.getElementById('pingo-status').textContent = `Wow! Thanks for the ${item.en}!`;
+                confetti({ particleCount: 40, spread: 40 });
+                addStars(15);
+                
+                // Hide dynamic terminal drawer bar after completion lock
+                document.getElementById('pingo-mic-box').classList.add('hidden');
+            } else {
+                alert(`Pingo couldn't hear you clearly! Try saying "${pingoSelectedCloth.en}" again.`);
+            }
+        }
+    </script>
+</body>
+</html>
